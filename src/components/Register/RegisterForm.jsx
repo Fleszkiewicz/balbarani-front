@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useUser } from '../../context/userContextData'
 import { useForm } from 'react-hook-form'
-import { FaEnvelopeOpenText } from 'react-icons/fa'
 import { TbEye, TbEyeOff, TbUserPlus, TbMailOpened, TbLoader } from 'react-icons/tb'
 import { registerService, verifyEmailService, resendCodeService } from '../../services/authServices'
-import { Navigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
+import GoogleLoginButton, { GoogleDivider } from '../Auth/GoogleLoginButton'
 
 const RegisterForm = () => {
     const {
@@ -15,13 +15,14 @@ const RegisterForm = () => {
         reset,
     } = useForm({ mode: 'onChange' })
 
+    const location = useLocation()
     const { userInfo, checkSession, setUserInfo } = useUser()
     const [showPassword, setShowPassword] = useState(false)
     const [redirect, setRedirect] = useState(false)
 
     // Estados para la verificación por código
-    const [step, setStep] = useState('form') // 'form' o 'verify'
-    const [emailToVerify, setEmailToVerify] = useState('')
+    const [step, setStep] = useState(location.state?.step || 'form') // 'form' o 'verify'
+    const [emailToVerify, setEmailToVerify] = useState(location.state?.email || '')
     const [code, setCode] = useState('')
     const [isVerifying, setIsVerifying] = useState(false)
     const [resendCooldown, setResendCooldown] = useState(0)
@@ -60,7 +61,6 @@ const RegisterForm = () => {
             if (result.requiresVerification) {
                 setEmailToVerify(result.email)
                 setStep('verify')
-                setResendCooldown(60)
                 toast.success('¡Te enviamos un código a tu correo!')
             } else {
                 // Si es el primer usuario (admin)
@@ -112,11 +112,11 @@ const RegisterForm = () => {
         }
     }
 
-    if (redirect && userInfo.isAdmin) {
+    if (redirect && userInfo?.isAdmin) {
         return <Navigate to="/admin/dashboard" replace />
     }
 
-    if (redirect && !userInfo.isAdmin) {
+    if (redirect && !userInfo?.isAdmin) {
         return <Navigate to="/" replace />
     }
 
@@ -147,9 +147,9 @@ const RegisterForm = () => {
                     <button
                         type="submit"
                         disabled={isVerifying || code.length !== 6}
-                        className="justify-center rounded-xl bg-neutral hover:bg-black/90 px-4 py-2 gap-1.5 text-md font-normal text-white flex items-center disabled:opacity-50"
+                        className="justify-center rounded-xl bg-neutral hover:bg-black/90 px-4 py-2 gap-1.5 text-md font-normal text-white flex items-center disabled:opacity-50 cursor-pointer"
                     >
-                        {isVerifying ? <TbLoading /> : <TbUserPlus />}
+                        {isVerifying ? <TbLoader className="animate-spin" size={18} /> : <TbUserPlus size={18} />}
                         {isVerifying ? 'Verificando...' : 'Activar Cuenta'}
                     </button>
                 </form>
@@ -233,11 +233,15 @@ const RegisterForm = () => {
 
             <button
                 type="submit"
-                className="justify-center rounded-xl bg-neutral hover:bg-black/90 px-4 py-2 gap-1.5 text-md font-normal text-white flex items-center"
+                className="justify-center rounded-xl bg-neutral hover:bg-black/90 px-4 py-2 gap-1.5 text-md font-normal text-white flex items-center cursor-pointer"
             >
                 <TbUserPlus size={18} className='text-white' />
                 Continuar
             </button>
+
+            {/* Registro con Google */}
+            <GoogleDivider />
+            <GoogleLoginButton text="signup_with" />
         </form>
     )
 }

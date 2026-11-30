@@ -5,6 +5,7 @@ import { loginService } from '../../services/authServices'
 import { useUser } from '../../context/userContextData'
 import { Navigate, Link } from 'react-router-dom'
 import { toast } from 'react-hot-toast'
+import GoogleLoginButton, { GoogleDivider } from '../Auth/GoogleLoginButton'
 
 type LoginFormValues = {
     email: string
@@ -194,6 +195,10 @@ const LoginForm = () => {
                 <TbLogin2 size={18} className='text-white' />
                 Iniciar sesión
             </button>
+
+            {/* Login con Google */}
+            <GoogleDivider />
+            <GoogleLoginButton text="signin_with" />
 
             {/* Separador */}
             <div className="relative my-1 flex items-center justify-center">

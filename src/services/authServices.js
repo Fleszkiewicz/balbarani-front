@@ -120,3 +120,16 @@ export const logoutService = async () => {
         throw new Error(error.response?.message || 'Error al cerrar sesión', { cause: error })
     }
 }
+
+// Login / registro con Google: manda el ID token del botón de Google al backend
+export const googleLoginService = async (credential) => {
+    try {
+        const response = await axios.post(`${API_URL}/google`, { credential })
+        return { success: true, data: response.data }
+    } catch (error) {
+        return {
+            success: false,
+            message: error.response?.data?.message || 'Error al iniciar sesión con Google',
+        }
+    }
+}
