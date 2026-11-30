@@ -5,9 +5,9 @@ import toast from 'react-hot-toast'
 
 // 3 Fotografías para la sección Franquicias
 const FRANQUICIAS_CAROUSEL_IMAGES = [
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790560574/DSC_2882_fjnfip.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790560574/DSC_2913_zd1huv.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790560574/DSC_5448_rhgosu.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-d4cacff09e008d56.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-93746a12325398a0.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-1e127e4a59b93f16.jpg',
 ]
 
 const Franquicias = () => {

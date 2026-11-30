@@ -5,10 +5,10 @@ import { Card, Divider } from '../components/ui'
 
 // 4 Fotografías de la heladería para la sección Nosotros
 const NOSOTROS_CAROUSEL_IMAGES = [
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790554670/DSC_2805_q0dplf.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790560574/DSC_2937_ryt8v8.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790554670/DSC_2798_rdrgq7.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790554670/DSC_2674_cyf20z.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-9e2931a3790d4467.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-8b499c0c8db59071.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-d1853fef4a22867b.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-7066ecbd830d2e47.jpg',
 ]
 
 const Nosotros = () => {

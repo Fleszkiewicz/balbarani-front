@@ -6,11 +6,11 @@ import { FiCheckCircle } from 'react-icons/fi'
 
 // Las 5 imágenes de Cloudinary en alta resolución
 const HERO_CAROUSEL_IMAGES = [
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790536700/DSC_1143_1_ktg4se.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790536700/DSC_1139_a5s6oz.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790536641/DSC_1131_emdaxy.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790536641/DSC_1137_oacejf.jpg',
-    'https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790536641/DSC_1127_1_tsostw.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-ff421afa7fce4093.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-0b0599e09efcfd14.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-31452fa15499dcf9.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-be186fe476f071d0.jpg',
+    'https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-41387028d3a34fe3.jpg',
 ]
 
 const Home = () => {
@@ -36,7 +36,7 @@ const Home = () => {
     return (
         <div className="pb-20">
             {/* HERO SECTION A ANCHO COMPLETO (100% de la pantalla) */}
-            <div className="relative w-full overflow-hidden min-h-[540px] sm:min-h-[620px] lg:min-h-[660px] flex items-center justify-center">
+            <div className="relative w-full overflow-hidden min-h-[78vh] sm:min-h-[85vh] lg:min-h-[88vh] flex items-center justify-center">
 
                 {/* 1. CARRUSEL CON SUPERPOSICIÓN CONTINUA + ANIMACIÓN COMBINAR DE CAPCUT */}
                 {HERO_CAROUSEL_IMAGES.map((imgUrl, index) => {
@@ -46,13 +46,12 @@ const Home = () => {
                     return (
                         <div
                             key={index}
-                            className={`absolute inset-0 w-full h-full pointer-events-none ${
-                                isCurrent
+                            className={`absolute inset-0 w-full h-full pointer-events-none ${isCurrent
                                     ? 'z-10 opacity-100'
                                     : isPrev
-                                    ? 'z-0 opacity-100'
-                                    : 'z-0 opacity-0'
-                            }`}
+                                        ? 'z-0 opacity-100'
+                                        : 'z-0 opacity-0'
+                                }`}
                             style={{
                                 backgroundImage: `url(${imgUrl})`,
                                 backgroundPosition: 'center 45%',
@@ -69,7 +68,7 @@ const Home = () => {
                 })}
 
                 {/* 2. CONTENIDO CENTRADO (z-20 para quedar siempre por encima de las capas) */}
-                <div className="relative z-20 flex flex-col items-center text-center px-4 sm:px-6 py-16 sm:py-24 max-w-4xl mx-auto">
+                <div className="relative z-20 flex flex-col items-center text-center px-4 sm:px-6 py-10 sm:py-24 max-w-4xl mx-auto">
                     {/* Badge de Identidad */}
                     <div className="inline-flex items-center gap-2 bg-white/40 px-4 py-1.5 rounded-full mb-6">
                         <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white">
@@ -78,7 +77,7 @@ const Home = () => {
                     </div>
 
                     {/* Titular Principal: Con sombra suave, leve y centrada en todos los lados */}
-                    <h1 className="text-5xl sm:text-7xl lg:text-8xl font-medium text-white tracking-tight leading-[1.08] mb-5">
+                    <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.08] mb-5">
                         El auténtico sabor <br />
                         <span className="text-white px-2 font-black">
                             hecho con pasión.
@@ -91,24 +90,24 @@ const Home = () => {
                     </p>
 
                     {/* Botones de Acción */}
-                    <div className="flex flex-wrap items-center justify-center gap-3.5 w-full sm:w-auto">
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 w-full sm:w-auto px-4 sm:px-0">
                         <button
                             onClick={() => document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' })}
-                            className="btn rounded-full bg-black/15 hover:bg-black/35 text-white font-semibold px-7 py-3.5 text-xs sm:text-sm transition-all hover:-translate-y-0.5 border-none cursor-pointer"
+                            className="btn rounded-full bg-black/15 hover:bg-black/35 text-white font-semibold px-6 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm transition-all hover:-translate-y-0.5 border-none cursor-pointer w-full sm:w-auto h-auto min-h-0"
                         >
                             <span>Pedí Online Ahora</span>
                         </button>
 
                         <Link
                             to="/nosotros"
-                            className="btn rounded-full bg-black/15 hover:bg-black/35 text-white font-semibold px-7 py-3.5 text-xs sm:text-sm transition-all hover:-translate-y-0.5 border-none"
+                            className="btn rounded-full bg-black/15 hover:bg-black/35 text-white font-semibold px-6 py-2.5 sm:px-7 sm:py-3.5 text-xs sm:text-sm transition-all hover:-translate-y-0.5 border-none w-full sm:w-auto h-auto min-h-0"
                         >
                             Conocé Nuestra Historia
                         </Link>
                     </div>
 
                     {/* Micro badges de confianza */}
-                    <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-10 mt-10 pt-6 border-t-2 border-white/60 w-full max-w-xl mb-16">
+                    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-8 mt-6 sm:mt-10 pt-4 sm:pt-6 border-t border-white/40 w-full max-w-xl mb-6 sm:mb-14">
                         <div className="flex items-center gap-2">
                             <FiCheckCircle className="text-white shrink-0 text-base" />
                             <span className="text-xs sm:text-sm font-bold text-white">100% Artesanal</span>
@@ -129,9 +128,8 @@ const Home = () => {
                             <button
                                 key={idx}
                                 onClick={() => goToSlide(idx)}
-                                className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${
-                                    currentSlide === idx ? 'w-8 bg-white' : 'w-2.5 bg-white/40 hover:bg-white'
-                                }`}
+                                className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${currentSlide === idx ? 'w-8 bg-white' : 'w-2.5 bg-white/40 hover:bg-white'
+                                    }`}
                                 aria-label={`Ir a foto ${idx + 1}`}
                             />
                         ))}
@@ -158,7 +156,7 @@ const Home = () => {
                 <CategoryGrid />
 
                 {/* BANNER DESTACADO: PROMOS */}
-                <div className="mt-14 bg-gradient-to-r from-red-600 via-red-700 to-red-800 rounded-3xl overflow-hidden shadow-lg p-6 sm:p-10 text-white relative">
+                <div className="mt-14 bg-gradient-to-r from-red-600 via-red-700 to-red-800 rounded-3xl overflow-hidden shadow-lg p-5 sm:p-10 text-white relative rounded-2xl sm:rounded-3xl">
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                         <div className="md:col-span-8 z-10">
                             <span className="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest text-white inline-block mb-3">
@@ -181,9 +179,9 @@ const Home = () => {
 
                         <div className="md:col-span-4 flex justify-center">
                             <img
-                                src="https://res.cloudinary.com/dzxa0ykpd/image/upload/v1790536700/DSC_1143_1_ktg4se.jpg"
+                                src="https://pub-36c17ea0774e4beda80ecd12410eddcf.r2.dev/site/migrated-ff421afa7fce4093.jpg"
                                 alt="Promociones Balbarani"
-                                className="w-48 h-48 sm:w-56 sm:h-56 object-cover rounded-2xl border-4 border-white/40 shadow-xl"
+                                className="w-36 h-36 sm:w-56 sm:h-56 object-cover rounded-xl sm:rounded-2xl border-2 sm:border-4 border-white/40 shadow-xl"
                             />
                         </div>
                     </div>
