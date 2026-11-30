@@ -89,7 +89,7 @@ export const CartContextProvider = ({ children }) => {
         if (authenticated && userId) {
             try {
                 setLoading(true)
-                const response = await getCartService(userId)
+                const response = await getCartService()
 
                 const cartItems =
                     response.cart?.products?.map(mapCartItemFromBackend) || []
@@ -119,7 +119,6 @@ export const CartContextProvider = ({ children }) => {
                 for (const item of localCart) {
                     try {
                         await addToCartService(
-                            userId,
                             item._id,
                             item.quantity,
                             item.configuration || null,
@@ -278,7 +277,6 @@ export const CartContextProvider = ({ children }) => {
             try {
                 setLoading(true)
                 await addToCartService(
-                    userId,
                     product._id,
                     quantity,
                     configuration,
@@ -325,7 +323,6 @@ export const CartContextProvider = ({ children }) => {
             try {
                 setLoading(true)
                 await deleteCartService(
-                    userId,
                     targetItem._id,
                     targetItem.configuration || null,
                 )
@@ -368,7 +365,6 @@ export const CartContextProvider = ({ children }) => {
             try {
                 setLoading(true)
                 await updateCartService(
-                    userId,
                     targetItem._id,
                     newQuantity,
                     targetItem.configuration || null,
@@ -402,7 +398,7 @@ export const CartContextProvider = ({ children }) => {
         if (authenticated && userId) {
             try {
                 setLoading(true)
-                await clearCartService(userId)
+                await clearCartService()
                 setCart([])
                 toast.success('Carrito limpiado')
             } catch (error) {

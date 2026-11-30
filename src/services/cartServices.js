@@ -1,18 +1,18 @@
 import axios from 'axios'
 
+// El backend toma el usuario de la cookie de sesión (no se envía userId).
+
 const API_URL = import.meta.env.VITE_BACKEND_URL + '/cart'
 
 axios.defaults.withCredentials = true
 
 export const addToCartService = async (
-    userId,
     productId,
     quantity = 1,
     configuration = null,
 ) => {
     try {
         const response = await axios.post(`${API_URL}/add`, {
-            userId,
             productId,
             quantity,
             configuration,
@@ -25,9 +25,9 @@ export const addToCartService = async (
     }
 }
 
-export const getCartService = async (userId) => {
+export const getCartService = async () => {
     try {
-        const response = await axios.get(`${API_URL}/get/${userId}`)
+        const response = await axios.get(`${API_URL}`)
         return response.data
     } catch (error) {
         throw new Error('Error al obtener el carrito del usuario', {
@@ -37,13 +37,12 @@ export const getCartService = async (userId) => {
 }
 
 export const updateCartService = async (
-    userId,
     productId,
     quantity,
     configuration = null,
 ) => {
     try {
-        const response = await axios.put(`${API_URL}/update/${userId}`, {
+        const response = await axios.put(`${API_URL}/update`, {
             productId,
             quantity,
             configuration,
@@ -57,12 +56,11 @@ export const updateCartService = async (
 }
 
 export const deleteCartService = async (
-    userId,
     productId,
     configuration = null,
 ) => {
     try {
-        const response = await axios.delete(`${API_URL}/delete/${userId}`, {
+        const response = await axios.delete(`${API_URL}/delete`, {
             data: { productId, configuration },
         })
         return response.data
@@ -73,9 +71,9 @@ export const deleteCartService = async (
     }
 }
 
-export const clearCartService = async (userId) => {
+export const clearCartService = async () => {
     try {
-        const response = await axios.delete(`${API_URL}/clear/${userId}`)
+        const response = await axios.delete(`${API_URL}/clear`)
         return response.data
     } catch (error) {
         throw new Error('Error al limpiar el carrito', {
@@ -84,9 +82,9 @@ export const clearCartService = async (userId) => {
     }
 }
 
-export const getCartTotalService = async (userId) => {
+export const getCartTotalService = async () => {
     try {
-        const response = await axios.get(`${API_URL}/total/${userId}`)
+        const response = await axios.get(`${API_URL}/total`)
         return response.data
     } catch (error) {
         throw new Error('Error al obtener el precio total del carrito', {
