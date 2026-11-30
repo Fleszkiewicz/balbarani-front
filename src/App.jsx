@@ -18,6 +18,8 @@ import Contacto from './pages/Contacto.jsx'
 import Nosotros from './pages/Nosotros.jsx'
 import Franquicias from './pages/Franquicias.jsx'
 import MyOrdersPage from './pages/MyOrdersPage.jsx'
+import CheckoutStatusPage from './pages/CheckoutStatusPage.jsx'
+
 
 
 function App() {
@@ -52,6 +54,11 @@ function App() {
                                 path="/checkout"
                                 element={<CheckoutPage />}
                             />
+                            {/* Rutas de retorno de Mercado Pago */}
+                            <Route path="/checkout/success" element={<CheckoutStatusPage statusType="success" />} />
+                            <Route path="/checkout/pending" element={<CheckoutStatusPage statusType="pending" />} />
+                            <Route path="/checkout/failure" element={<CheckoutStatusPage statusType="failure" />} />
+
                             <Route path="/mis-compras" element={<MyOrdersPage />} />
                         </Route>
 

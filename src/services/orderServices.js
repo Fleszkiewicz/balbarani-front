@@ -52,3 +52,21 @@ export const getMyOrdersService = async () => {
         )
     }
 }
+
+// Confirmar el pago de una orden que regresa de Mercado Pago
+export const confirmOrderPaymentService = async ({ orderId, paymentId, status }) => {
+    try {
+        const response = await axios.post(`${API_URL}/confirm-payment`, {
+            orderId,
+            paymentId,
+            status
+        })
+        return response.data
+    } catch (error) {
+        throw new Error(
+            error.response?.data?.message || 'Error al confirmar el pago en el servidor',
+            { cause: error }
+        )
+    }
+}
+

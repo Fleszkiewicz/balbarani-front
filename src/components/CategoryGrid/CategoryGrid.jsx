@@ -38,7 +38,7 @@ const CategoryGrid = () => {
     }
 
     return (
-        <div className="mx-auto grid w-full max-w-md sm:max-w-2xl md:max-w-2xl lg:max-w-6xl grid-cols-2 sm:grid-cols-2 gap-6 pb-6">
+        <div className="mx-auto grid w-full max-w-md sm:max-w-2xl md:max-w-2xl lg:max-w-6xl grid-cols-2 gap-3 sm:gap-6 pb-6">
             {categories.map((category) => (
                 <Link
                     key={category._id}
@@ -80,16 +80,16 @@ const CategoryGrid = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent transition-opacity duration-300 group-hover:opacity-90"></div>
 
                     {/* Badge Superior: Explorar */}
-                    <div className="absolute top-4 right-4 z-10">
-                        <span className="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20 group-hover:bg-white group-hover:text-gray-900 transition-colors shadow-2xs">
+                    <div className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10">
+                        <span className="inline-flex items-center gap-1 bg-white/20 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-white/20 group-hover:bg-white group-hover:text-gray-900 transition-colors shadow-2xs">
                             <span>Ver productos</span>
-                            <FaArrowRight size={9} />
+                            <FaArrowRight size={8} className="sm:w-[9px] sm:h-[9px]" />
                         </span>
                     </div>
 
                     {/* Contenido Inferior */}
-                    <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end z-10">
-                        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white drop-shadow-md">
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-6 flex flex-col justify-end z-10">
+                        <h2 className="text-base sm:text-2xl lg:text-3xl font-black tracking-tight text-white drop-shadow-md leading-tight">
                             {category.name}
                         </h2>
 

@@ -265,7 +265,7 @@ const ManageCatalogView = ({ onBackToCatalog }) => {
 
 
             {/* 2. Barra de Nivel y Botón Guardar Cambios */}
-            <div className="flex items-center justify-between gap-3 px-1">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 px-1">
                 <div>
                     <h2 className="text-base sm:text-lg font-bold text-gray-900 tracking-tight">
                         {level === 'categories' && 'Orden de categorías'}
@@ -332,7 +332,7 @@ const ManageCatalogView = ({ onBackToCatalog }) => {
                     type="button"
                     onClick={handleSaveOrder}
                     disabled={saving || !hasChanges}
-                    className="btn btn-sm rounded-full bg-neutral text-white hover:bg-neutral-800 border-none font-semibold text-xs px-5 gap-1.5 shadow-xs disabled:bg-gray-200 disabled:text-gray-400 cursor-pointer shrink-0"
+                    className="btn btn-sm rounded-full bg-neutral text-white hover:bg-neutral-800 border-none font-semibold text-xs px-4 sm:px-5 gap-1.5 shadow-xs disabled:bg-gray-200 disabled:text-gray-400 cursor-pointer self-start sm:self-auto shrink-0"
                 >
                     {saving ? (
                         <>

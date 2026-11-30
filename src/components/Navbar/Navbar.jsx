@@ -3,9 +3,9 @@ import { Link, useLocation } from 'react-router-dom'
 import Cart from './Cart.jsx'
 import UserDropDown from './UserDropDown.jsx'
 import { useUser } from '../../context/userContextData.ts'
-import { FiMenu, FiX, FiShoppingBag, FiInfo, FiBriefcase, FiMail, FiUser } from 'react-icons/fi'
+import { FiMenu, FiX } from 'react-icons/fi'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
-import { TbLogin2 } from 'react-icons/tb'
+import { TbLogin2, TbBuildingStore, TbIceCream2, TbMapPinDollar, TbPhone } from 'react-icons/tb'
 
 const Navbar = () => {
     const { loading, userInfo } = useUser()
@@ -15,10 +15,10 @@ const Navbar = () => {
     const closeMenu = () => setIsMenuOpen(false)
 
     const navLinks = [
-        { title: 'Tienda Online', path: '/', icon: FiShoppingBag },
-        { title: 'Sobre Nosotros', path: '/nosotros', icon: FiInfo },
-        { title: 'Franquicias', path: '/franquicias', icon: FiBriefcase },
-        { title: 'Contacto', path: '/contacto', icon: FiMail },
+        { title: 'Tienda Online', path: '/', icon: TbBuildingStore },
+        { title: 'Sobre Nosotros', path: '/nosotros', icon: TbIceCream2 },
+        { title: 'Franquicias', path: '/franquicias', icon: TbMapPinDollar },
+        { title: 'Contacto', path: '/contacto', icon: TbPhone },
     ]
 
     return (
@@ -44,7 +44,7 @@ const Navbar = () => {
                             <span className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-none whitespace-nowrap">
                                 Balbarani
                             </span>
-                            <span className="text-[10px] sm:text-[10px] md:text-[11px] font-medium text-gray-400 tracking-wider ml-0.5 uppercase whitespace-nowrap mt-0.5 ">
+                            <span className="text-[10px] sm:text-[10px] md:text-[11px] font-medium text-gray-400 tracking-wider ml-0.5 uppercase whitespace-nowrap -mt-1 ">
                                 Heladería Artesanal • Baradero
                             </span>
                         </Link>

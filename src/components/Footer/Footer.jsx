@@ -8,13 +8,13 @@ const Footer = () => {
     return (
         <footer className="w-full bg-black border-t border-neutral-900 text-gray-400">
             {/* Contenedor Principal */}
-            <div className="max-w-[1200px] mx-auto px-6 py-10 sm:py-12">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 pb-8 border-b border-neutral-900">
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 sm:py-10">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5 sm:gap-8 pb-5 sm:pb-8 border-b border-neutral-900">
 
                     {/* Columna 1: Marca & Redes Sociales */}
                     <div className="flex flex-col gap-2">
                         <Link to="/" className="flex flex-col hover:opacity-90 transition-opacity w-fit">
-                            <span className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-none">
+                            <span className="text-xl sm:text-3xl font-bold text-white tracking-tight leading-none">
                                 Balbarani
                             </span>
                             <span className="text-[11px] font-medium text-gray-400 tracking-widest mt-1 ml-0.5 uppercase">
@@ -29,7 +29,7 @@ const Footer = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
-                                className="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-300 hover:text-pink-400 hover:border-pink-500/40 hover:bg-neutral-800 transition-all text-sm"
+                                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-gray-300 hover:text-pink-400 hover:border-pink-500/40 hover:bg-neutral-800 transition-all text-sm"
                             >
                                 <FaInstagram />
                             </a>
@@ -55,7 +55,7 @@ const Footer = () => {
                     </div>
 
                     {/* Columna 2: Info directa sin títulos (Ubicación, WhatsApp, Horarios) */}
-                    <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-4 sm:gap-6 md:gap-4 lg:gap-8 text-[13px] text-gray-300">
+                    <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-2.5 sm:gap-6 md:gap-3 lg:gap-8 text-xs sm:text-[13px] text-gray-300">
                         {/* Ubicación */}
                         <div className="flex items-center gap-2.5">
                             <div className="w-7 h-7 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-red-400 shrink-0">
@@ -88,7 +88,7 @@ const Footer = () => {
                 </div>
 
                 {/* Barra Inferior (Copyright) */}
-                <div className="pt-6 flex flex-col sm:flex-row justify-between items-center text-[12px] text-gray-500 gap-2">
+                <div className="pt-4 sm:pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] sm:text-xs text-gray-500 gap-1.5 sm:gap-2 text-center sm:text-left">
                     <p>© {currentYear} Heladería Balbarani. Todos los derechos reservados.</p>
                     <p className="text-gray-600 text-[11px]">Pasión y tradición familiar</p>
                 </div>

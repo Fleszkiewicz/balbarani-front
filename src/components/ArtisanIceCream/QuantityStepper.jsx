@@ -16,7 +16,7 @@ const QuantityStepper = ({
                 type="button"
                 onClick={onDecrease}
                 disabled={disabledDecrease || unavailable}
-                className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-900 hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent transition-all"
+                className="w-7 h-7 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-900 hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent transition-all"
                 aria-label="Disminuir cantidad"
             >
                 <FaMinus size={10} />
@@ -26,7 +26,7 @@ const QuantityStepper = ({
                 type="button"
                 onClick={onIncrease}
                 disabled={disabledIncrease || unavailable}
-                className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-900 hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent transition-all"
+                className="w-7 h-7 flex items-center justify-center rounded-full text-gray-500 hover:text-gray-900 hover:bg-white disabled:opacity-30 disabled:hover:bg-transparent transition-all"
                 aria-label="Aumentar cantidad"
             >
                 <FaPlus size={10} />

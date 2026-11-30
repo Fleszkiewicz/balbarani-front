@@ -85,11 +85,21 @@ const AdminInventory = () => {
 
     const handleAddFlavor = async (e) => {
         e.preventDefault()
-        if (!newFlavorName.trim()) return
+        const trimmedName = newFlavorName.trim()
+        if (!trimmedName) return
+
+        // Validación inmediata en el frontend (evita duplicados sin importar mayúsculas/minúsculas)
+        const alreadyExists = flavors.some(
+            f => f.name.trim().toLowerCase() === trimmedName.toLowerCase()
+        )
+        if (alreadyExists) {
+            toast.error('Este sabor ya está cargado')
+            return
+        }
 
         try {
             const created = await createFlavorService({
-                name: newFlavorName.trim(),
+                name: trimmedName,
                 category: newFlavorCategory,
             })
             setFlavors(prev => [...prev, created])
@@ -99,6 +109,7 @@ const AdminInventory = () => {
             toast.error(error.message || 'Error al agregar sabor')
         }
     }
+
 
     const handleConfirmDeleteFlavor = async () => {
         if (!deletingFlavor) return
@@ -457,13 +468,14 @@ const AdminInventory = () => {
                     </div>
 
                     {/* Barra de Filtros de Categorías de Sabores (Estilo Historial de Pedidos) */}
-                    <div className="flex items-center gap-2 bg-white p-2 rounded-2xl border border-gray-200 w-fit overflow-x-auto">
+                    <div className="w-full max-w-full overflow-hidden">
+                        <div className="flex items-center gap-1.5 sm:gap-2 bg-white p-1.5 sm:p-2 rounded-2xl border border-gray-200 w-full overflow-x-auto scrollbar-none">
                         <button
                             type="button"
                             onClick={() => setSelectedFlavorCategoryFilter('ALL')}
-                            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${selectedFlavorCategoryFilter === 'ALL'
-                                    ? 'bg-gray-100 text-black'
-                                    : 'text-gray-600 hover:text-gray-900'
+                            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 whitespace-nowrap ${selectedFlavorCategoryFilter === 'ALL'
+                                ? 'bg-gray-100 text-black'
+                                : 'text-gray-600 hover:text-gray-900'
                                 }`}
                         >
                             Todas ({flavors.length})
@@ -475,15 +487,16 @@ const AdminInventory = () => {
                                     key={cat}
                                     type="button"
                                     onClick={() => setSelectedFlavorCategoryFilter(cat)}
-                                    className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${selectedFlavorCategoryFilter === cat
-                                            ? 'bg-gray-100 text-black'
-                                            : 'text-gray-600 hover:text-gray-900'
+                                    className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${selectedFlavorCategoryFilter === cat
+                                        ? 'bg-gray-100 text-black'
+                                        : 'text-gray-600 hover:text-gray-900'
                                         }`}
                                 >
                                     {cat} ({count})
                                 </button>
                             )
                         })}
+                        </div>
                     </div>
 
 

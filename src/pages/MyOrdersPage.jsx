@@ -224,7 +224,7 @@ const MyOrdersPage = () => {
                                     <div className="mb-4">
                                         <div className="grid grid-cols-4 relative">
                                             {/* Línea de fondo */}
-                                            <div className="absolute top-5 left-[11%] right-[11%] h-1 bg-gray-200 -z-0">
+                                            <div className="absolute top-4 sm:top-[22px] -translate-y-1/2 left-[11%] right-[11%] h-0.5 sm:h-1 bg-gray-200 -z-0">
                                                 <div
                                                     className="h-full bg-emerald-600 transition-all duration-500"
                                                     style={{
@@ -241,16 +241,16 @@ const MyOrdersPage = () => {
                                                 return (
                                                     <div key={step.key} className="flex flex-col items-center text-center relative z-10">
                                                         <div
-                                                            className={`w-6 h-6 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all ${isCurrent
+                                                            className={`w-8 h-8 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all ${isCurrent
                                                                 ? 'bg-emerald-600 text-white ring-4 ring-emerald-100 shadow-md scale-110'
                                                                 : isCompleted
                                                                     ? 'bg-emerald-600 text-white'
                                                                     : 'bg-white border-2 border-gray-300 text-gray-400'
                                                                 }`}
                                                         >
-                                                            <Icon size={16} />
+                                                            <Icon size={13} className="sm:w-4 sm:h-4" />
                                                         </div>
-                                                        <span className={`text-xs sm:text-sm font-medium mt-2 ${isCurrent ? 'text-emerald-700' : isCompleted ? 'text-gray-800' : 'text-gray-400'
+                                                        <span className={`text-[10px] sm:text-xs font-medium mt-1.5 sm:mt-2 max-w-[70px] sm:max-w-none leading-tight ${isCurrent ? 'text-emerald-700 font-bold' : isCompleted ? 'text-gray-800' : 'text-gray-400'
                                                             }`}>
                                                             {step.label}
                                                         </span>

@@ -4,6 +4,7 @@ import { getCategoryBySlugService } from '../services/categoryServices.js'
 import { getSubcategoriesByCategoryService } from '../services/subcategoryServices.js'
 import { getAllProductsService } from '../services/productServices.js'
 import CardProduct from '../components/CardProduct/CardProduct.jsx'
+import { TbChevronRight } from 'react-icons/tb'
 import ProductGrid from '../components/ProductGrid/ProductGrid.jsx'
 
 const CategoryPage = () => {
@@ -75,7 +76,7 @@ const CategoryPage = () => {
     return (
         <div className="pb-16">
             {/* Header de Categoría */}
-            <div className={`relative mx-4 mt-6 mb-12 rounded-[2.5rem] overflow-hidden p-2 md:p-6 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] flex flex-col items-center text-center max-w-5xl md:mx-auto ${!category?.imageUrl ? 'bg-white border border-gray-100' : ''}`}>
+            <div className={`relative mx-3 sm:mx-4 mt-4 sm:mt-6 mb-8 sm:mb-12 rounded-2xl sm:rounded-[2.5rem] overflow-hidden p-4 sm:p-6 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] flex flex-col items-center text-center max-w-5xl md:mx-auto ${!category?.imageUrl ? 'bg-white border border-gray-100' : ''}`}>
                 {category?.imageUrl && (
                     <>
                         <img
@@ -91,7 +92,7 @@ const CategoryPage = () => {
                     <span className={`px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-4 ${category?.imageUrl ? 'bg-white/20 text-white backdrop-blur-md' : 'bg-gray-100 text-gray-500'}`}>
                         Categoría
                     </span>
-                    <h1 className="text-4xl md:text-6xl font-black tracking-tight uppercase mb-4 drop-shadow-lg">
+                    <h1 className="text-2xl sm:text-5xl md:text-6xl font-black tracking-tight uppercase mb-2 sm:mb-4 drop-shadow-lg">
                         {category?.name}
                     </h1>
                     {category?.description && (
@@ -112,7 +113,7 @@ const CategoryPage = () => {
 
             {/* Categoría CON subcategorías → banner por sección */}
             {hasSubcategories && (
-                <div className="flex flex-col gap-14 px-4 max-w-7xl mx-auto">
+                <div className="flex flex-col gap-8 sm:gap-14 px-3 sm:px-4 max-w-7xl mx-auto">
                     {subcategories.map((sub) => {
                         const products = productsBySubcategory[sub._id] ?? []
 
@@ -132,7 +133,7 @@ const CategoryPage = () => {
                                         Sin productos en esta sección todavía.
                                     </p>
                                 ) : (
-                                    <div className="flex gap-5 overflow-x-auto pb-3 snap-x snap-mandatory">
+                                    <div className="flex gap-3 sm:gap-5 overflow-x-auto pb-3 pt-1 scrollbar-none snap-x snap-mandatory">
                                         {products.map((product) => (
                                             <div
                                                 key={product._id}

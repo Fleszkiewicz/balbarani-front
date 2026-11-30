@@ -22,9 +22,9 @@ const ArtisanIceCreamCard = ({ product, categorySlug }) => {
 
     return (
         <>
-            <div className="bg-white w-48 min-w-48 shrink-0 shadow-sm rounded-[1.5rem] p-2.5 flex flex-col gap-2 transition-transform hover:scale-[1.02] border border-gray-100">
+            <div className="bg-white w-40 min-w-40 sm:w-48 sm:min-w-48 shrink-0 shadow-xs sm:shadow-sm rounded-2xl sm:rounded-[1.5rem] p-2 sm:p-2.5 flex flex-col gap-2 transition-transform hover:scale-[1.02] border border-gray-100">
                 {/* Imagen */}
-                <div className="relative w-full aspect-square rounded-[1rem] overflow-hidden bg-gray-50">
+                <div className="relative w-full aspect-square rounded-xl sm:rounded-[1rem] overflow-hidden bg-gray-50">
                     <img
                         className="w-full h-full object-cover"
                         src={imageUrl}
@@ -34,11 +34,11 @@ const ArtisanIceCreamCard = ({ product, categorySlug }) => {
 
                 {/* Contenido: Nombre + Descripción */}
                 <div className="px-1 flex flex-col flex-1 pb-1">
-                    <p className="font-bold text-sm leading-tight text-gray-900 line-clamp-1" title={name}>
+                    <p className="font-bold text-xs sm:text-sm leading-tight text-gray-900 line-clamp-1" title={name}>
                         {name}
                     </p>
                     {description ? (
-                        <p className="text-xs font-medium text-gray-400 line-clamp-2 mt-0.5">
+                        <p className="text-[10px] sm:text-xs font-medium text-gray-400 line-clamp-2 mt-0.5">
                             {description}
                         </p>
                     ) : (
@@ -52,18 +52,18 @@ const ArtisanIceCreamCard = ({ product, categorySlug }) => {
 
                     {/* Fila inferior: Precio a la izquierda y Botón Redondo (+) a la derecha */}
                     <div className="flex justify-between items-center pt-2">
-                        <span className="font-black text-base text-gray-900 tracking-tight">
+                        <span className="font-black text-sm sm:text-base text-gray-900 tracking-tight">
                             ${price}
                         </span>
 
                         <button
                             type="button"
                             onClick={handleOpenConfig}
-                            className="w-8 h-8 rounded-full bg-neutral text-white hover:bg-neutral-800 flex items-center justify-center transition-all shadow-xs hover:shadow-md active:scale-95 cursor-pointer shrink-0"
+                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-neutral text-white hover:bg-neutral-800 flex items-center justify-center transition-all shadow-xs hover:shadow-md active:scale-95 cursor-pointer shrink-0"
                             title="Elegir sabores"
                             aria-label={`Elegir sabores para ${name}`}
                         >
-                            <FiPlus size={16} strokeWidth={2.5} />
+                            <FiPlus size={14} className="sm:hidden" strokeWidth={2.5} /><FiPlus size={16} className="hidden sm:block" strokeWidth={2.5} />
                         </button>
                     </div>
                 </div>

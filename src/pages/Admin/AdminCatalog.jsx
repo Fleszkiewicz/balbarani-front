@@ -92,7 +92,7 @@ const AdminCatalog = () => {
                 </div>
 
                 {/* Botón Alternador de Vistas */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                     {viewMode === 'catalog' ? (
                         <>
                             {/* Botón blanco para pasar a Administrar Catálogo */}
@@ -185,12 +185,12 @@ const AdminCatalog = () => {
                                 />
 
                                 {/* Barra Superior: Botones Editar / Eliminar a la izquierda y 'Ver productos' a la derecha */}
-                                <div className="absolute top-4 inset-x-4 flex justify-between items-center z-10 pointer-events-auto">
+                                <div className="absolute top-2.5 inset-x-2.5 sm:top-4 sm:inset-x-4 flex justify-between items-center z-10 pointer-events-auto">
                                     {/* Botones de acción rápida */}
                                     <div className="flex items-center gap-2">
                                         <button
                                             type="button"
-                                            className="w-9 h-9 rounded-full bg-blue-100 text-blue-500 hover:bg-blue-200 flex items-center justify-center transition-colors"
+                                            className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-blue-100 text-blue-500 hover:bg-blue-200 flex items-center justify-center transition-colors"
                                             aria-label={`Editar ${category.name}`}
                                             title="Editar categoría"
                                             onClick={(e) => {
@@ -202,7 +202,7 @@ const AdminCatalog = () => {
                                         </button>
                                         <button
                                             type="button"
-                                            className="w-9 h-9 rounded-full bg-red-100 text-red-500 hover:bg-red-200 flex items-center justify-center transition-colors"
+                                            className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-red-100 text-red-500 hover:bg-red-200 flex items-center justify-center transition-colors"
                                             aria-label={`Eliminar ${category.name}`}
                                             title="Eliminar categoría"
                                             onClick={(e) => {
@@ -210,17 +210,17 @@ const AdminCatalog = () => {
                                                 setDeletingCategory(category)
                                             }}
                                         >
-                                            <TbTrash size={18} />
+                                            <TbTrash size={14} className="sm:w-[18px] sm:h-[18px]" />
                                         </button>
                                     </div>
 
                                     {/* Badge Superior: Ver productos */}
                                     <Link
                                         to={`/admin/dashboard/catalogo/${category.slug}`}
-                                        className="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20 hover:bg-white hover:text-gray-900 transition-colors shadow-2xs"
+                                        className="inline-flex items-center gap-1 bg-white/20 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-bold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-white/20 hover:bg-white hover:text-gray-900 transition-colors shadow-2xs"
                                     >
                                         <span>Ver productos</span>
-                                        <FaArrowRight size={9} />
+                                        <FaArrowRight size={8} className="sm:w-[9px] sm:h-[9px]" />
                                     </Link>
                                 </div>
 

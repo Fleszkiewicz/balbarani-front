@@ -52,7 +52,7 @@ const ProductGrid = ({ categorySlug, subcategorySlug }) => {
     }
 
     return (
-        <div className="flex flex-wrap gap-5 justify-center px-4 pb-10">
+        <div className="flex flex-wrap gap-3 sm:gap-5 justify-center px-2 sm:px-4 pb-10">
             {products.map((product) => (
                 <CardProduct
                     key={product._id}
